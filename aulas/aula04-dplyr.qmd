@@ -120,9 +120,9 @@ head(iris2, 4)
 ```
 Como pode ser visto acima, o formato da função `rename()` é novo_nome = antigo_nome. Um outro detalhe é que eu pedi para o *R* mostrar somente as quatro primeiras linhas do *data.frame* *iris2* ("head(iris2, 4)"). O padrão da função `head()` é mostrar as seis primeiras linhas, ou seja, se nada for indicado, é isso que será assumido. 
 
-Anteriormente usamos a função `arrange()` para ordenar os dados de um *data.frame* de acordo com os valores de uma coluna, mas a função suporta mais de um critério para ordenar os valores de um *data.frame*. Vamos supor que queremos mostrar os valores do *data.frame* *iris* ordenados pelas espécies (coluna *Species*) e dentro de cada espécie pelo valor decrescente da coluna *Sepal.Width*. O comando seria assim:
+Anteriormente usamos a função `arrange()` para ordenar os dados de um *data.frame* de acordo com os valores de uma coluna, mas a função suporta mais de um critério para ordenar os valores de um *data.frame*. Vamos supor que queremos mostrar os valores do *data.frame* *iris* ordenados pelas espécies (coluna *Species*) e dentro de cada espécie pelo valor decrescente da coluna *Sepal.Width*. O comando seria assim, considerando que serão exibidas somente as 15 primeiras linhas (função `slice_head(n = 15)`): 
 ```{r}
-iris %>% arrange(Species, desc(Sepal.Width))
+iris %>% arrange(Species, desc(Sepal.Width)) %>% slice_head(n = 15)
 ```
 
 O resultado acima mostra, mas não altera, a tabela *iris* ordenada em primeira instância pela colunba *Species* e dentro dela pelos valores descrecentes da coluna *Sepal.Width*. 
