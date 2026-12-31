@@ -1,0 +1,21 @@
+# RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Quarto
+/.quarto/
+_freeze/
+
+# arquivos antigos que não fazem parte do site
+R_aula*.Rmd
+introducao_R.Rproj
+materiais/Introducao_R.pdf
+*.pdf
+
+# pastas antigas / duplicadas (não publicar)
+scripts/pratica_1a/
+
+**/*.quarto_ipynb
+/_site/

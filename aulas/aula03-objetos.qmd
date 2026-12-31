@@ -1,0 +1,204 @@
+---
+title: "Objetos no R"
+author: "Ricardo B. Machado - rbmac@unb.br"
+date: "2024-10-31"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Aula 3 - diferentes tipos de objetos
+
+### Objetivos da aula
+
+* Descrição dos tipos básicos de objetos
+
+
+### Tipos de objetos no *R*
+Vimos que a variável/objeto `teste` da aula anterior é uma lista de valores. Mas as listas podem conter valores numéricos, caracteres, lógicos. Outras variáveis podem ser: 
+
+* listas (`list`)
+* matrizes (`matrix`)
+* matrizes com mais de duas dimensões (`arrays`)
+* tabelas (`data.frame`)
+
+
+### listas
+
+As listas são conjuntos de vetores indexados e podem receber diferentes tipos de dados (numéricos, textos, lógicos, etc.). Assim, uma lista pode armazenar uma combinação de vetores e todos estarão associados por indexadores. As listas são criadas com a função `list()`. Vamos ver alguns exemplos de criação e manipulação de listas. 
+```{r}
+lista1 = list(nome = c("João","Maria","Pedro","Carla"), 
+              sexo = c("M","F","M","F"),
+              idade = c(25, 21, 22, 23), 
+              nota = c(9.5, 8.2, 7.8, 10.0))
+lista1
+```
+Uma forma de ver a estrutura de um objeto, no caso uma lista, é usando a função `str()`.
+```{r}
+str(lista1)
+```
+O resultado acima mostra a estrutura do objeto *lista1*. São quatro elementos (nome, sexo, idade e nota). A primeira coluna da esquerda indica que cada elemento pode ser acessado inserindo-se um *$* após o nome do objeto, como veremaos abaixo. A segunda coluna mostra o nome das listas, a terceira mostra o tipo de variável, a quarta coluna mostra o indexador dos elementos (de 1 a 4) e a quinta coluna mostra os valores das listas. 
+
+No *R* os textos são do tipo **character**, os números inteiros são do tipo **integer**, os números reais são do tipo **numeric**. A segunda lista, que contém as abreviações do sexo, pode ser considerada como **character** ou transformadas em **factor**, caso necessário.
+
+Para vermos as listas separadamente, podemos usar uma das seguintes formas:
+```{r}
+lista1[[3]]   # mostra a terceira lista
+lista1$idade  # mostra a lista pelo seu nome
+lista1[3]     # nesse caso, o mesmo que o primeiro exemplo
+```
+Os dois primeiros resultados acima são semelhantes, pois uma lista dentro de um objeto `list` pode ser mostrada informando o seu número (no caso, foi solicitado para o *R* exibir a terceira lista e foi usado um duplo colchete) ou pelo seu nome. No terceiro exemplo foi usado um colchete simples e o *R* mostrou o conteúdo da lista e o seu nome (*$idade*). 
+
+> Nota: o cifrão ($) é usado no *R* para indicar um elemento que está localizado dentro de outro: uma lista dentro de um objeto `list` ou uma coluna dentro de um `data.frame`, como veremos mais abaixo.
+
+Como visto anteriormente, podemos pedir para o *R* mostrar uma sequência de valores ou valores fora da ordem ou mesmo sorteados. No caso das listas, devemos informar qual é a lista desejada e quais são os valores dentro dessa lista. Veja os exemplos:
+
+```{r} 
+lista1[2]            # mostra todos os valores da segunda lista
+lista1[[3]][2]       # mostra o segundo valor da lista 3
+lista1[[1]][2:4]     # mostra do 2o ao 4o elemento da primeira lista
+lista1[c(3,1)]       # mostra os valores da terceira e da primeira lista
+lista1[[4]][3]       # mostra o terceiro valor da quarta lista
+lista1[[4]][3] = 8.8 # muda o valor do terceiro valor da quarta lista
+lista1[[4]][3]       # mostra o valor atualizado
+```
+#### matrizes
+
+As matrizes são objetos de duas dimensões (linhas e colunas) que contêm valores númericos, podendo ser inteiros ou reais. Para criar uma matriz geralmente é usada a função `matrix()`, sendo que os dados podem vir de uma tabela ou lista de valores. Vejamos alguns exemplos, sendo que a matriz será criada a partir de uma lista de números aleatórios. 
+
+```{r}
+valores = runif(25,min=1,max=30)
+valores = round(valores, 3)
+valores
+```
+No exemplo acima, usei a função `runif()` para gerar 25 números reais aleatórios entre 1 e 30. Na sequência, usei a função `round()` para arredondar os valores até a terceira casa decimal. O próximo passo será transformar a lista de valores em uma matriz de 5 x 5 elementos:
+```{r}
+matriz = matrix(valores, ncol = 5, byrow = T)
+matriz
+```
+Nossa matriz foi preenchida a partir dos valores do objeto *valores*, sendo que a matriz deveria ter cinco colunas (`ncol = 5`) e o *R* foi instruído a preencher a matriz seguindo as linhas (`byrow = T`). Assim, os primeiros cinco elementos de `valores` foram usados para preencher a primeira linha; os elementos da 6a até a 10a posição foram usados para preencher a segunda linha e assim sucessivamente. Notem que o parâmetro **TRUE** foi abreviado para simplesmente **T**. O *R* compreende essa e outras abreviações.
+
+Como nas listas, podemos ver os elementos, somá-los, sorteá-los, usá-los em equações e em  vários outros procedimentos. Basta lembrar que os elementos em uma matriz possuem dois parâmetros de localização: a linha e a coluna. Eis alguns exemplos:
+```{r}
+matriz[1,2]                 # mostra o primeiro elemento da segunda coluna
+matriz[,1]                  # mostra todas as linhas da primeira coluna
+matriz[c(1,4,2),]           # mostra as linhas 1, 4 e 2 das colunas, nesta ordem
+matriz1 = matriz ^2         # eleva os números da matriz ao quadrado
+matriz1 = round(matriz1, 1) # arredonda os valores para 1 casa decimal
+matriz1                     # mostra a nova matriz
+```
+
+Existem outras funções específicas para as matrizes, conforme demonstrado abaixo:
+
+```{r}
+rowSums(matriz)   # soma as linhas de uma matriz, separadamente
+```
+
+```{r}
+colSums(matriz)   # o mesmo para as colunas
+```
+
+```{r}
+colMeans(matriz)  # calcula a média dos valores de cada coluna 
+diag(matriz)      # mostra os valores da diagonal da matriz
+diag(matriz) = NA # altera os valores da diagonal para 'NA'
+matriz
+matriz2 = t(matriz) # transpõe os valores da matriz
+matriz2
+```
+
+O termo **NA** significa que não há um valor para, neste caso, colocar em uma célula da matriz. Em algumas funções é preciso suprimir esses dados para um correto funcionamento. Veja abaixo:
+```{r}
+colMeans(matriz) # repete o cálculo da média para as colunas da matriz
+```
+Ocorre um erro, pois o *R* não pode fazer a operação quando faltam valores. Para contornar o problema, vamos pedir para o *R* ignorar as células com **NA** com a inserção do parâmetro `na.rm = TRUE` (ou `na.rm = T`)
+```{r}
+colMeans(matriz, na.rm = T)
+```
+
+
+#### data.frame
+
+Iremos agora explorar um pouco sobre o objeto do tipo `data.frame()` e para isso, vamos utilizar um conjunto de dados que vem disponível junto com o *R*. Ao instalar o *R*, alguns pacotes e bases de dados são instalados automaticamente. Uma dessas bases de dados é chamada *iris* e ela está associada ao pacote *datasets*. 
+
+Esse conjunto de dados refere-se às medidas das pétalas e sépalas de 50 flores de três espécies do gênero *Iris*.
+
+Inicialmente vamos ativar esse pacote e isto é feito com o uso da função `library()`. Os pacotes instalados podem estar ativados ou não e para que o *R* possa usá-los é preciso que estejam ativados. 
+
+Abaixo estão dois comandos, sendo que o primeiro ativa o pacote *datasets*. Na segunda linha a tabela *iris* é ativada. Na terceira linha é usada a função `class()` para mostrar que tipo de objeto é a tabela *iris* e na última linha é usada a função `head()` para mostrar os nomes das colunas e os primeiros seis valores da tabela (valor ppadrão da função `head()`). 
+
+```{r}
+library(datasets) # ativa o pacote
+data(iris)        # torna a tabela disponível para o R
+class(iris)       # mostra o tipo de objeto 
+head(iris)        # mostra o cabeçalho e os primeiros registros
+dim(iris)         # mostra as dimensões do data.frame (no. de linhas e colunas)
+```
+
+Como pode ser visto, um `data.frame` no *R* é parecido com uma planilha do Excel, pois dados iguais são organizados em colunas (as variáveis da tabela) e os valores estão nas linhas (os casos da tabela). Como no Excel, um `data.frame` pode conter variáveis núméricas, lógicas ou de caracteres. 
+
+Os *data.frames* também possuem duas dimensões para organizar os dados: linhas e colunas. Como nas matrizes, é possível recuperar apenas parte dos dados informando as linhas e colunas desejadas. Veja os exemplos abaixo:
+```{r}
+iris[1:10,1:5]         # mostra as linhas de 1 a 10 das colunas de 1 a 5
+iris[20:25, c(5,3,4)]  # mostra as linhas 20 a 25 das colunas selecionadas
+```
+
+Para saber que tipo de dado, faixa de valores e algumas estatísticas básicas, podemos usar a função `summary()`:
+
+```{r}
+summary(iris) # mostra as características da tabela e dos dados
+```
+
+A função `summary()` também pode ser usada para descrever apenas uma variável:
+
+```{r}
+summary(iris$Sepal.Length)
+```
+
+Uma das colunas do *data.frame* refere-se às espécies. A função `table()` pode ser usada para mostrar quantos registros existem para cada uma:
+
+```{r}
+table(iris$Species)
+```
+
+Uma outra função interessante no *R* é a `tapply()`, que permite aplicar uma outra função para os grupos de registros de um * data.frame*. No exemplo abaixo vamos calcular o valor médio e o desvio-ppadrão das medidas das pétalas das espécies. Os resultados de cada operação serão armazenados em duas variáveis e depois exibidos:
+
+```{r}
+petal.med = tapply(iris$Petal.Length, iris$Species, mean)
+petal.sd  = tapply(iris$Petal.Length, iris$Species, sd)
+
+petal.med
+petal.sd
+```
+Na função `tapply()` foram inseridos os seguintes parâmetros: a variável que se quer avaliar, a variável que agrupa os valores e a função desejada (média ou desvio-ppadrão)
+
+Uma outra operação comum em *data.frames* é a inserção de novas variáveis, que podem ser resultantes da combinação de duas variáveis, de uma operação matemática ou de um teste lógico. Abaixo estão dois exemplos dessas inserções. Serão inseridas duas variáveis, uma de cada vez, e seus respectivos valores no *data.frame*.
+```{r}
+iris[, "razao"] = iris$Sepal.Length / iris$Sepal.Width
+iris[, "tipo"] = ifelse(iris$Sepal.Length >= mean(iris$Sepal.Length),1,2)
+head(iris, 10)
+```
+Como pode ser visto, foram incluídas as duas novas variáveis (razao e tipo) no *data.frame*. Por enquanto o *data.frame* está apenas na memória do *R*, mas podemos gravá-lo para usá-lo posteriormente. No exemplo abaixo usaremos o formato **csv** (*comma separated values*).
+
+```{r, eval=FALSE}
+write.csv(iris, "iris_atualizada.csv", row.names = F)
+```
+Na função `write.csv()` devem ser informados minimamente dois parâmetros: o objeto que se deseja salvar e o nome do arquivo, escrito com a extensão e entre aspas. O parâmetro *row.names = F* indica que não desejamos que o *R* insira o indexador das linhas (a sequência numérica que aparece antes da primeira coluna).
+
+>O *R* irá sempre gravar e procurar por arquivos no diretório definido pelo usuário. Aqui não definimos qual é o diretório de trabalho, mas ele aparecerá na segunda linha do **Console**.
+
+Para importar um arquivo *csv* podemos a função `read.csv` e basta informa dois parâmetros, como no exemplo abaixo (que não será executado):
+
+```{r}
+# iris1 = read.csv("iris_atualizada.csv", h = T)
+```
+
+No exemplo acima, seria criado um objeto chamado `iris1` resultante da importação do arquivo "iris_atualizada.csv". O parâmetro `h = T`, que na verdade é a abreviação de `header = TRUE`, indica que a primeira linha do arquivo contém o nome das variáveis (colunas) do arquivo. 
+
+Alternativamente pode ser usada as funções `read.table()` e `write.table()` para *data.frames*, bastando especificar qual é o separador das colunas. Os separadores mais comuns são a vírgula, ponto-e-vírgula, tabulação e espaço.
+
+Veremos mais um pouco dos *data.frames* na próxima aula, mas com o uso do pacote `dplyr`
+
+
+*Fim desta aula*

@@ -1,0 +1,32 @@
+---
+title: "R básico"
+author: "Ricardo B. Machado"
+---
+
+Bem-vindo(a)! Este site reúne as aulas de introdução ao **R** e ao **RStudio**, pensadas para quem nunca usou essas ferramentas.
+
+## O que você vai aprender
+
+* Instalar o R e o RStudio e conhecer as janelas do programa;
+* Entender a sintaxe básica do R: operadores, testes lógicos e funções;
+* Trabalhar com diferentes tipos de objetos: vetores, listas, matrizes e *data.frames*;
+* Manipular dados com o pacote **dplyr**;
+* Criar gráficos simples e organizar seus códigos em *scripts*.
+
+## Como usar o site
+
+As aulas estão em ordem. Cada uma começa com os objetivos, traz os comandos comentados e termina com um resumo do que foi visto. O menu **Aulas**, no topo da página, dá acesso direto a qualquer uma delas.
+
+Recomendamos acompanhar as aulas no RStudio: copie os comandos para um *script* e execute-os linha por linha.
+
+## Conteúdo
+
+1. [Introdução ao R e RStudio](aulas/aula01-introducao.qmd)
+2. [A sintaxe do R](aulas/aula02-sintaxe.qmd)
+3. [Objetos no R](aulas/aula03-objetos.qmd)
+4. [Manipulação de data.frames (dplyr)](aulas/aula04-dplyr.qmd)
+5. [Gráficos e scripts](aulas/aula05-graficos-scripts.qmd)
+
+## Sobre o autor
+
+Este material é de autoria de **Ricardo B. Machado** (rbmac@unb.br). Dúvidas ou sugestões podem ser enviadas por e-mail.

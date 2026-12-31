@@ -1,0 +1,157 @@
+---
+title: "Manipulação de data.frames"
+author: "Ricardo B. Machado - rbmac@unb.br"
+date: "2024-10-31"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Aula 4 - o pacote `dplyr`
+
+### Objetivos da aula
+
+* Instalação do pacote
+* Continuação com exemplos de *data.frames*
+* Familiarização com o pacote `dplyr`
+
+
+Como visto na aula anterior, os *data.frames* são bastante flexíveis, pois podem conter dados variados (caracteres, números inteiros, números reais, dados binários e até listas de valores). Vamos continuar explorando os *data.frames*, mas também apresentar uma variação mais atual: os *tibbles*. São *data.frames* com melhorias que facilitam a manipulação e visualização. Vou deixar para você explorar o pacote *tibble* e explorar sua capacidade. Nesta aula vamos focar no pacote *dplyr*. 
+
+Como foi mencionado, vários pacotes básicos são acrescentados durante a instalação do *R*, mas existe um infinidade de outros pacotes desenvolvidos pela comunidade de usuários do *R*. 
+
+Existem duas maneiras básicas de instalar pacotes no *R*: por meio do **Console** ou usando a opção **Packages** do *RStudio*. Para a primeira opção, usa-se a função `install.packages()`:
+
+```{r, eval=FALSE}
+install.packages("dplyr", repos = "https://cloud.r-project.org", dependencies = T)
+```
+
+Neste caso, é preciso saber exatamente o nome do pacote a ser instalado. O parâmetro `dependencies = T` indica que se existirem outros pacotes dos quais o pacote a ser instalado é dependente, ou seja, se existem funções de outros pacotes que serão usadas, o *R* vai instalar esses pacotes adicionais. 
+
+A outra opção é usar opção **Packages** que no *RStudio* fica na terceira aba da janela 4:
+
+![](../images/img_rstudio.png)
+
+Uma vez que você tenha clicado na aba **Packages**, clique em **Install**. A opção da primeira caixa é usar o repositório geral de pacotes (mas é possível instalar um pacote a partir do computador, desde que previamente baixado). Comece a digitar as primeiras letras do pacote e o *RStudio* irá mostrando as opções disponíveis.
+
+![](../images/img_lista_pacotes.png){width=60%}
+
+Inicialmente vamos usar o pacote `dplyr` para trabalhar com os *data.frames*. Para isso, vamos usar novamente o *dataset* *iris* do pacote *datasets*:
+
+```{r, message=FALSE}
+library(dplyr)    # ativa o pacote indicado
+library(datasets) # ativa o pacote indicado
+data(iris)        # torna a tabela disponível para o R
+```
+
+Anteriormente vimos que a sintaxe do *R* sugere uma leitura dos comandos da direita para a esquerda, pois uma função está inserida dentro de outra e de outra (veja a Aula 2). O uso do pacote *dplyr* muda um pouco essa lógica. Veja o exemplo abaixo, que realiza a tarefa de usar os dados do *data.frame* *iris*, agrupá-los por espécie e calcular a média do tamanho da pétala. 
+
+Para realizar essa sequência de eventos, vamos utilizar um recurso do *dplyr* que é o sequenciamento de ações por meio do *pipe* **%>%**. Esse símbolo indica ao *R* para pegar o resultado de um comando e jogar no próximo e depois no próximo e assim sucessivamente. Vamos ver como isso funciona.
+```{r}
+iris %>% 
+  group_by (Species) %>%
+  summarize(Média = mean(Sepal.Length)) %>%
+  arrange(desc(Média))
+```
+
+Olhe a sequência de funções no exemplo acima e imagine que o resultado de uma linha será jogado na função da próxima linha e assim por diante. No modo descrito, o exemplo acima indica o seguinte para o *R*: pegue os dados da tabela *iris* e jogue na função *group_by*, agregando pela coluna *Species*. Em seguida, calcule o valor médio da coluna *Sepal.Length* e depois crie uma coluna chamada *Media* que mostre os valores ordenados de modo decrescente. Não sei para você, mas para mim parece muito mais lógico esse formato do que o formato normal do *R*, mostrado abaixo e que produz o mesmo resultado, mas com uma diferença nas casas decimais:
+```{r}
+Média = aggregate(Sepal.Length ~ Species, data = iris, mean)
+Média = Média[order(Média$Sepal.Length, decreasing = TRUE), ]
+names(Média)[2] = "Média"
+Média
+```
+No caso do segundo exemplo, onde usei o formato 'normal' do *R*, foi necessário criar um novo objeto chamado "Média", já com acento gráfico, para produzir o mesmo resultado.
+
+Na aula 3 também vimos como acrescentar novas colunas no *data.frame* *iris*. Isso pode ser feito com a função `mutate()` do pacote *dplyr*. Nesse exemplo vou usar uma versão atualizada do *pipe* **%>%**, que é o símbolo **|>**. Os dois símbolos funcionam da mesma maneira.
+```{r}
+iris = iris |>
+  mutate(razao = Sepal.Length / Sepal.Width,
+         tipo = case_when(Sepal.Length >= mean(Sepal.Length) ~ 1,
+                          TRUE ~ 2))
+head(iris, 10)
+```
+No exemplo acima, as duas novas variáveis (**razao** e **tipo**) foram criadas com os mesmos critérios anteriores, mas sem a necessidade de usar o símbolo '$' para indicar de onde são as colunas *Sepal.Length* e *Sepal.Width*, pois isso já foi definido na primeira linha do comando.
+
+Eu usei a função `case_when()` para indicar as condições para os testes. Caso o valor o comprimento da sépala fosse maior ou igual à média do comprimento da sépala, então a nova variável receberia o valor de 1. Caso contrário, receberia o valor de 2. 
+
+Uma outra função bastante útil do pacote *dplyr* é a função `filter()`. Como o próprio nome diz, a função filtra um subconjunto de dados com base em um critério. Para ilustrar, vou criar um novo *data.frame* que contenha os registros da espécie *setosa*. Mas antes, vamos pedir o *R* mostrar, com o uso do pacote *dplyr*, quantos registros existem de cada espécie:
+```{r}
+iris %>%
+  group_by(Species) %>%
+  summarize(n())
+```
+Com o *dplyr* a descrição do comando sairia mais natural, como se fosse uma sequência da esquerda para a direita: "pegue a tabela iris e veja os valores da coluna Species. Em seguida conte quantos registros existem para cada espécie". 
+
+O resultado mostrado é o mesmo obtido com o comando *table(iris$Species)* na aula anterior. Novamente, devemos ler o comando da direita para a esquerda quando usamos o formato tradicional neste caso, ou seja, dizemos para o *R* assim: "pegue os valores da coluna Species do data.frame iris e use a função `table()`para contar quantos registros existem para cada espécie. 
+
+Bom, você pode escolher qual é o formato mais atraente...
+
+Mas voltando para a função `filter()`, basta indicar qual é o valor específico de uma coluna para copiar somente esses valores para criar um novo *data.frame*, como no exemplo abaixo. O novo *data.frame* conterá somente registros onde a coluna **Species** contém valores iguais a *setosa*.
+```{r}
+setosa = iris %>%
+         filter(Species == "setosa")
+```
+
+Se podemos filtrar os registros, podemos também selecionar somente algumas colunas de um *data.frame* para gerar uma outra tabela. Isso pode ser feito com a função `select()`, como pode ser visto abaixo. Primeiramente, vamos pedir para o *R* mostrar os nomes das colunas do *data.frame* *iris*:
+
+```{r}
+names(iris)
+```
+
+Vamos agora criar um novo *data.frame* com os dados do *data.frame* *iris*, mas copiando somente algumas colunas:
+```{r}
+iris2 = iris %>%
+        select(Species, Sepal.Length, Sepal.Width)
+
+head(iris2)
+```
+O novo *data.frame* *iris2* tem três das cinco colunas do *data.frame* original e elas ainda foram reorganizadas durante o processo.
+
+Mudar o nome das colunas é uma tarefa simples e pode ser feita com a função `rename()` do *dplyr*. Veja como é a sintaxe:
+```{r}
+iris2 = iris2 %>%
+       rename(especie = Species, 
+              sepal.comp = Sepal.Length, 
+              sepal.larg = Sepal.Width)
+  
+head(iris2, 4) 
+```
+Como pode ser visto acima, o formato da função `rename()` é novo_nome = antigo_nome. Um outro detalhe é que eu pedi para o *R* mostrar somente as quatro primeiras linhas do *data.frame* *iris2* ("head(iris2, 4)"). O padrão da função `head()` é mostrar as seis primeiras linhas, ou seja, se nada for indicado, é isso que será assumido. 
+
+Anteriormente usamos a função `arrange()` para ordenar os dados de um *data.frame* de acordo com os valores de uma coluna, mas a função suporta mais de um critério para ordenar os valores de um *data.frame*. Vamos supor que queremos mostrar os valores do *data.frame* *iris* ordenados pelas espécies (coluna *Species*) e dentro de cada espécie pelo valor decrescente da coluna *Sepal.Width*. O comando seria assim:
+```{r}
+iris %>% arrange(Species, desc(Sepal.Width))
+```
+
+O resultado acima mostra, mas não altera, a tabela *iris* ordenada em primeira instância pela colunba *Species* e dentro dela pelos valores descrecentes da coluna *Sepal.Width*. 
+
+Um outro conjunto de funções bastante úteis no pacote *dplyr* são as funções para unir *data.frames*. Suponha que você tenha dois *data.frames* com dados diferentes, mas que possuam uma coluna em comum. No exemplo abaixo vamos criar dois *data.frames* com dados distintos, mas que podem ser unidos por um campo em comum.
+```{r}
+alunos = data.frame(id = 1:5, nome = c("Pedro","Maria","José","Antônio","Carla"))
+notas = data.frame(id = 1:5, prova1 = c(9.0, 8.7, 6.0, 8.0, 7.8),
+                   prova2 = c(8.5, 8.0, 7.5, 8.8, 8.9))
+```
+Criamos, no exemplo acima, um *data.frame* com duas colunas (id e nome): 
+```{r}
+alunos
+```
+E um outro *data.frame* com três colunas (id, prova1, prova2)
+```{r}
+notas
+```
+
+Como os dois *data.frames* possuem um campo em comum, eles podem ser conectados para gerar um novo *data.frame* ou agregar os dados de um segundo *data.frame* no primeiro. Vamos ver como isso é feito.
+```{r, message=FALSE}
+alunos = alunos %>%
+        left_join(notas)
+alunos
+```
+O resultado acima mostra o *data.frame* alunos acrescido dos dados do *data.frame* notas. Note que não foi preciso especificar qual seria a coluna dos *data.frames* a ser usada para a fusão das tabelas. O *R* detectou que a única coluna em comum entre os dois *data.frames* é o campo 'id'.
+
+
+Na próxima aula veremos como gerar gráficos simples no *R* e ver como criar *scripts* no *RStudio*.
+
+
+*Fim desta aula*

@@ -1,0 +1,77 @@
+---
+title: "Introdução ao R/RStudio"
+author: "Ricardo B. Machado - rbmac@unb.br"
+date: "2024-10-30"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Aula 1 - introdução ao R e RStudio
+
+### Objetivos da aula
+
+* Familiarização com os programas R e RStudio
+* Instalação dos programas
+* Pacotes, funções e parâmetros
+* Instalação de pacotes
+
+### O programa R
+
+O *R* é uma plataforma que possui sua própria linguagem de programação, pacotes e o módulo de execução das funções, comandos existentes ou criados pelo usuário. Os pacotes são conjuntos de funções que executam tarefas, cálculos, formatações e rotinas. Por exemplo, o pacote *terra* (Hijmans, 2024) é um pacote voltado para a realização de análises de dados espaciais, tanto de arquivo matriciais quanto vetoriais.
+
+Mas o *R* é um universo cheio de galáxias e cada galáxia é temática, tratando de temas específicos, como estatística univariada, estatística multivariada, criação de gráficos, formatação de tabelas, download de dados diversos na nuvem, análise de redes sociais, análises ecológicas, socioeconômicas. Mas todas essas temas são executados em um único ambiente, aspecto que facilita usar o resultado de um tema (tabulação de dados) em outro (análise estatística) e depois em um terceiro (produção de um gráfico). Enfim, é muito difícil dizer em pouco espaço o que faz o *R* ou o que pode ser feito com ele.
+
+A figura abaixo ilustra a aparência do programa *R* na janela chamada de **console**:
+
+![](../images/img_r.png)
+A imagem acima mostra o console do *R* quando o programa é aberto e na janela são mensagens sobre a versão instalada do R (4.3.1, neste caso), mensagens informativas e dicas de como usar algumas funções básicas. Repare que cada função tem um nome e é seguida de parênteses. 
+
+Funções que constam na figura: `license()`, `contributors()`, `citation()`, `demo()`, `help()`, `help.start()`, `q()`. Não se preocupe, pois veremos várias funções, seus parâmetros (valores que vêm dentro dos parâmetros), seus significados e muito mais.
+
+O programa *R* pode ser baixado gratuitamente a partir da página [https://www.r-project.org/](https://www.r-project.org/)
+
+![](../images/img_site_R.png)
+
+Uma vez que a página tenha sido acessada, clique no link 'Download R', escolha qual será o servidor de onde o programa será baixado e escolha qual é a versão desejada (Windows, Mac ou Linux). Siga as instruções de instalação.
+
+Depois da instalação, faça um teste com o programa. Abra o *R*. Repare que há um *prompt* (entrada de comandos ou funções para execução) com um sinal '>' e o cursor piscando. Se for digitada a função `citation()` seguida de um *enter*, você obterá a seguinte resposta:
+
+```{r}
+citation()
+```
+Essa é a forma de citar o programa em artigos ou relatórios. 
+
+Pelo *prompt* podemos também pedir ajuda sobre qualquer função do *R*, pois o programa é bem documentado. Veja o exemplo abaixo:
+
+```r
+? data.frame()
+```
+
+![](../images/img_help_r.png)
+Como pode ser visto, foi aberta uma nova janela com a ajuda sobre a função `data.frame()`, que pertence ao pacote *base* (indicado dentro das chaves no alto à esquerda).
+
+Note que tanto no caso da função `citation()` quanto a função `data.frame()` não foi inserida nenhuma informação dentro dos parênteses. Essas informações são denominadas  **parâmetros** e podem ou não serem especificadas. Se você não inserir nenhum parâmetro, o *R* vai assumir os parâmetros ppadrão da função. 
+
+### O programa RStudio
+Como ferramenta adicional, os usuários do *R* podem contar com um programa chamado **RStudio**. O *RStudio* é uma interface gráfica que interage com o *R*, enviando comandos e funções e mostrando os resultados para o usuário. Isso quer dizer que é preciso ter o *R* instalado no computador para que o *RStudio* funcione. 
+
+O *RStudio* tem algumas vantagens sobre usar o *R* diretamente, tais como a organização do programa em janelas, uma interface um pouco mais amigável, uma maior integração das ferramentas de visualização e edição, um editor de *scripts* mais complexo (textos com sequências de comandos e funções), a capacidade de gerenciar projetos, dentre outros.
+
+A figura abaixo mostra a aparência geral do *RStudio*:
+
+![](../images/img_rstudio.png)
+Acima são mostradas quatro janelas:
+
+- 1: janela do **console**
+- 2: janela do **editor de scripts** e **visualizador de tabelas**
+- 3: janela de **visualização do ambiente**, **histórico de comandos**, **conexões** e **tutorial**
+- 4: janela de ***controle de arquivos**, **plotagem**, **gerenciamento de pacotes**, **ajuda**, **visualizador dinâmico** e de **apresentações**
+
+Para instalar o *RStudio*, acesse a página [https://posit.co/download/rstudio-desktop/](https://posit.co/download/rstudio-desktop/) e baixe a versão desejada. Depois é só seguir as instruções de instalação.
+
+Na próxima aula veremos como é a sintaxe geral da linguagem *R*.
+
+
+*Fim desta aula*

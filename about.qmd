@@ -1,0 +1,13 @@
+---
+title: "Sobre"
+---
+
+Este site foi criado para demonstrar, de forma simples, o uso do **R** e do **RStudio** por iniciantes.
+
+## Autor
+
+**Ricardo B. Machado** - rbmac@unb.br
+
+## Material
+
+Os códigos das aulas estão incluídos nas próprias páginas e podem ser copiados e executados no RStudio. Os arquivos de apoio (como a tabela `iris_atualizada.csv`) são gerados ou usados pelos exemplos de cada aula.

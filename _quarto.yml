@@ -1,0 +1,44 @@
+project:
+  type: website
+
+website:
+  title: "R básico"
+  page-navigation: true
+  bread-crumbs: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Início
+      - text: Aulas
+        menu:
+          - href: aulas/aula01-introducao.qmd
+            text: "Aula 1 - Introdução ao R e RStudio"
+          - href: aulas/aula02-sintaxe.qmd
+            text: "Aula 2 - A sintaxe do R"
+          - href: aulas/aula03-objetos.qmd
+            text: "Aula 3 - Objetos no R"
+          - href: aulas/aula04-dplyr.qmd
+            text: "Aula 4 - Manipulação de data.frames"
+          - href: aulas/aula05-graficos-scripts.qmd
+            text: "Aula 5 - Gráficos e scripts"
+      - href: about.qmd
+        text: Sobre
+  sidebar:
+    style: docked
+    contents:
+      - index.qmd
+      - about.qmd
+      - section: "Aulas"
+        contents:
+          - aulas/aula01-introducao.qmd
+          - aulas/aula02-sintaxe.qmd
+          - aulas/aula03-objetos.qmd
+          - aulas/aula04-dplyr.qmd
+          - aulas/aula05-graficos-scripts.qmd
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    lang: pt-BR

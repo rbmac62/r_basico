@@ -1,0 +1,151 @@
+---
+title: "Gráficos e scripts"
+author: "Ricardo B. Machado - rbmac@unb.br"
+date: "2024-10-31"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Aula 5 - gráficos e scripts
+
+### Objetivos da aula
+
+* Demonstrar como podem ser criados gráficos básicos no R
+* Demonstrar como criar, gravar e recuperar scripts
+
+### Gráficos no R
+Para essa última parte introdutória, vamos ativar o pacote *dplyr* e usar novamente o dataset *iris*: 
+```{r}
+library(dplyr)
+library(datasets)
+data(iris)
+head(iris)
+```
+
+Vimos na aula 3 a função `summary()`, que mostra a estatística básica de um *data.frame*. Uma outra maneira de visualizar os dados é por meio da função `hist()`. Como o nome sugere, a função cria um histograma com a distribuição dos valores. Vamos visualizar uma das colunas de *iris*
+
+```{r}
+hist(iris$Sepal.Length)
+```
+
+Embora seja um gráfico básico, podemos incrementá-lo com a adição de alguns parâmetros. Além disso, os dados mostrados referem-se às três espécies do *data.frame*, mas vamos selecionar os dados de somente uma das espécies. Para lembrar os nomes das espécies, podemos usar a função `distinct()` do *dplyr*:
+```{r}
+iris %>% distinct(Species)
+```
+
+Somente para lembrar, os dados do *data.frame* *iris* foram jogados na função `distinct()`, mas apenas a coluna *Species* foi avaliada e o *R* verificou quais eram os valores únicos da coluna.
+
+Vamos filtrar os registros para a espécie *versicolor* e criar novamente o histograma
+
+```{r}
+vers = filter(iris, Species == "versicolor")
+
+hist(vers$Sepal.Length, xlab = "Comprimento da sépala (mm)", 
+     ylab = "Frequência",
+     main = "Iris versicolor", col = "skyblue")
+
+abline(v=mean(vers$Sepal.Length), col="blue", lwd = 2, lty = 2)
+```
+
+Veja que alteramos algumas coisas na figura acima. Mudamos os títulos dos eixos e o título principal. Definimos a cor da figura e acrescentamos, com o uso da função `abline()`, uma linha vertical mostrando o valor médio da variável. A linha é do tipo pontilhada (parâmetro `lty = 2`), na cor azul (`col="blue`) e com a espessura de 2 pontos (`lwd = 2`),
+
+Um outro tipo de visualização dos dados é com o uso da função `boxplot()`, que mostra os limites de distribuição dos dados, a mediana e eventuais valores extremos. Como são três espécies, vamos pedir para o *R* mostrar os dados para cada uma:
+```{r}
+boxplot(Sepal.Width ~ Species, col=c("pink", "orange", "brown"), 
+        ylab = "Largura da sépala (mm)", 
+        data = iris)
+```
+
+Um outro tipo de gráfico que podemos fazer é avaliar como se dá a relação entre o comprimento e a largura das pétalas (variáveis *Petal.Length* e *Petal.Width*). A função `plot()` pode ser usada neste caso:
+```{r}
+plot(iris$Petal.Width, iris$Petal.Length, pch = 20, 
+     col = "darkgreen",
+     xlab = "Largura da pétala (mm)", 
+     ylab = "Comprimento da pétala (mm)")
+```
+
+Um incremento que pode ser feito no gráfico acima é atribuir cores diferentes para os pontos de cada espécie. Isso pode ser feito dessa maneira:
+```{r}
+plot(iris$Petal.Width, iris$Petal.Length, pch = 20,
+     col = as.numeric(iris$Species), # define a cor de acordo com a espécie
+     xlab = "Largura da pétala (mm)", 
+     ylab = "Comprimento da pétala (mm)")
+
+# Adicionar uma legenda para identificar as espécies
+legend("topleft", legend = levels(iris$Species),
+       col = 1:3, pch = 19, cex = 0.8)
+
+# Adicionar um texto no gráfico
+text(2.4, 2, "(a)", font = 2, cex = 2, col = "grey70")
+```
+
+Como pode ser visto, muitos parâmetros podem ser alterados para produzir um gráfico mais apresentável. No exemplo acima, além da função `plot()`, usei a função `legend()` para adicionar uma legenda no alto à esquerda e a função `text()` para inserir um texto na posição indicada. 
+
+Eu mencionei anteriormente que uma das vantagens do *R* é que todos os objetos estão dentro do mesmo ambiente e podem ser usados por diferentes pacotes. Um dos pacotes disponíveis no *R* é o `stats`, que possui funções específicas para análises estatísticas. Vamos explorar um pouco algumas das funções. 
+
+Por exemplo, podemos verificar se o tamanho da pétala difere entre duas espécies. Para isso, vamos usar a função `t.test()`, que faz o teste *t* de Student:
+```{r}
+# Comparar o comprimento da pétala para duas espécies
+# criar o objeto setosa com os registros da espécie
+setosa = filter(iris, Species == "setosa")
+
+# criar o objeto versicolor com os registros da espécie
+versicolor = filter(iris, Species  == "versicolor")
+
+# aplicar o teste t
+t.test(x = setosa$Petal.Length, y = versicolor$Petal.Length)
+```
+Como pode ser visto, a diferença do comprimento das pétalas entre as espécies é bastante significativo (t = -39.493, p<0.001). Enquanto a média de setosa é 1.462, a média de versicolor é 4.260. Isso pode ser inferido do gráfico anterior e aqui a diferença é comprovada pelo teste. 
+
+Um outro exemplo de análise é verificar se existem diferenças no tamanho da pétala entre as três espécies e para isso vamos fazer uma ANOVA (análise de variância). A função `aov()` pode ser usada desta forma:
+```{r}
+teste.aov = aov(Petal.Length ~ Species, data = iris)
+summary(teste.aov)
+```
+Nesse caso, eu criei o objeto *teste.aov* para armazenar o resultado da função `aov()` e depois usei a função `summary()` para mostrar um resumo da análise. Como pode ser visto, o tamanho da pétala varia significativamente entre as espécies (F=1180, p<0.001). Mas como é a variação entre as espécies? Para isso podemos fazer um teste *a posteriori* usando a função `TukeyHSD()`:
+```{r}
+tukey.res = TukeyHSD(teste.aov)
+print(tukey.res)
+```
+Ou seja, as três espécies o comprimento das pétalas estatisticamente diferentes. Além de obter os dados no formato tabular, também podemos plotar as diferenças das médias das espécies:
+```{r}
+plot(tukey.res)
+```
+
+
+
+Além do pacote básico do *R* para criar gráficos, existem pacotes específicos para produzir excelentes gráficos. O **ggplot2** [https://ggplot2.tidyverse.org/](https://ggplot2.tidyverse.org/) e **plotly** [https://plotly.com/r/getting-started/](https://plotly.com/r/getting-started/) são bons pacotes para serem explorados.
+
+Existem outras 'galáxias' a serem exploradas no *R*. As figuras abaixo foram produzidas com pacotes que lidam com dados espaciais, como o **terra** [https://rspatial.org/pkg/](https://rspatial.org/pkg/) ou o **sf** [https://r-spatial.github.io/sf/](https://r-spatial.github.io/sf/)
+
+![](../images/img_kernel.png)
+![](../images/img_mapa.png)
+
+### Scripts no R
+O *RStudio* possui um editor de texto que é dedicado para a produção de arquivos texto que contêm a sequência de funções usadas em um dado projeto ou aula. A vantagem de criação de *scripts* é que você poderá reutilizá-los sempre que necessário, sem precisar digitar as funções desejadas. Você pode também copiar partes de diferentes *scripts* para produzir um novo arquivo. No *RStudio*, o editor de scripts fica na janela 2 da figura abaixo.
+
+![](../images/img_rstudio.png)
+Para criar um novo *script*, basta clicar no botão (1) da figura abaixo e começar a digitar os comandos a serem usados no *R*
+
+![](../images/img_script.png)
+
+Os comandos e funções ficam em linhas sequenciais (área (2)) e o *RStudio* usa diferentes cores para indicar se o texto é um comentário (no caso, colocados na cor verde claro), se o texto é uma função ou objeto (cor preta) ou se é um parâmetro (cor azul).
+
+As funções não serão executadas, ou seja, enviadas para o **console** até o que usuário clique no botão *run* (3) mostrado na figura. Ao clicar nesse botão, o *RStudio* envia os comandos para o **console** e o *R* executa todos. A execução pode ser parcial: somente a linha onde o cursor estiver ou somente o texto que estiver selecionado. 
+
+O nome do *script* fica com letras vermelhas (veja no alto à esquerda da figura) até o que o usuário o salve. A extensão ppadrão é ".R" e o usuário pode escolher o formato do arquivo clicando no botão *R Script* que está na parte inferior direita do editor. O formato ppadrão é a opção "R Script". 
+
+![](../images/img_formatos.png)
+Quando você iniciar uma nova sessão no *R* e desejar recuperar um *script*, basta clicar no botão de abrir uma pasta ou buscar pela opção *File Open* no menu e o *script* será aberto para uso. 
+
+Uma curiosidade sobre os *scripts* é que existem sugestões de etiquetas para a escrita deles. Veja um exemplo em [https://ourcodingclub.github.io/tutorials/etiquette/](https://ourcodingclub.github.io/tutorials/etiquette/).
+
+Para saber mais sobre o *R*, veja esse livro online sobre o uso do *R*:
+[https://r4ds.had.co.nz/index.html](https://r4ds.had.co.nz/index.html)
+
+Tem dúvidas ou sugestões? Envie uma mensagem para rbmac@unb.br. 
+
+
+*Fim desta aula*

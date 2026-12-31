@@ -1,0 +1,160 @@
+---
+title: "A sintaxe do R"
+author: "Ricardo B. Machado - rbmac@unb.br"
+date: "2024-10-31"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Aula 2 - a sintaxe do R/RStudio
+
+### Objetivos da aula
+
+* Familiarização com o formato dos comandos no *R/RStudio*
+* Operadores no *R*
+* Funções básicas do *R*
+
+
+Como visto na aula anterior, o coração do *R* é a área do **console**. Desta aula em diante vamos usar o programa *RStudio* e o **console** é a janela 1 da figura abaixo.
+
+![](../images/img_rstudio.png)
+
+Ao longo de todo o curso serão usados os operadores no *R* (soma, subtração divisão, multiplicação, exponenciação) ou testes lógicos (igualdade, desigualdade, maior que, menor que). Esses operadores podem funcionar em conjunto com as funções básicas ou avançadas do *R*, como veremos a seguir.
+
+Operadores básicos:
+```{r}
+5 + 12
+10 - 5
+2 * (14 / 3)
+3 ^ 4
+```
+Como pode ser visto, os símbolos `+`, `-`, `*`, `/` e `^` significam adição, subtração, multiplicação, divisão e exponenciação.
+
+Realização de testes lógicos:
+```{r}
+12 == 10
+12 > 10
+10 < 12
+10 <= 12
+12 != 10
+```
+Como pode ser visto, o resultado dos testes lógicos são as condições de **FALSE** ou **TRUE**. No primeiro caso, usa-se o símbolo de duplo sinal de igual (`==`) para testar uma condição de igualdade. O resultado é **FALSE** (12 não é igual a 10). No segundo caso, usa-se o sinal de `>` (maior) para verificar se 12 é maior que 10. O resultado é **TRUE**. O contrário foi testado na linha seguinte: 10 é menor que 12? O resultado também é **TRUE**. Na próxima linha foi testado se 10 é menor ou igual (`<=`) a 12. Novamente, o resultado é **TRUE**. Por fim, foi testado se 12 é diferente (`!=`) do que 10 e o resultado é **TRUE**.
+
+Como outras linguagens de programação, o *R* executa qualquer operação matemática, cria variáveis (objetos), arquivos, imagens, cria *loops*, etc. As variáveis no *R* são declaradas, isto é, criadas, com o símbolo `<-` ou com o sinal de igual (`=`). Veja o exemplo abaixo:
+
+```{r}
+teste <- seq(1, 100, by = 2)
+```
+
+A variável `teste` foi criada com a função `seq()` (geradora de sequências) e foram utilizados os parâmetros de início (1) e final da sequência (100), mas com um incremento de 2 em 2 números. As vírgulas separam cada parâmetro. Para ver os dados armazenados na variável `teste`, basta digitá-la no **console** e teclar *enter*
+
+```{r}
+teste
+```
+
+O exemplo abaixo é equivalente ao que foi apresentado acima, só que a variável `teste` será criada com o símbolo `=` e na segunda linha o conteúdo da variável será exibido:
+```{r}
+teste = seq(1, 100, by = 2)
+teste
+```
+Repare que os resultados, usando `<-` ou `=`, são idênticos. Nesse curso irei utilizar sempre o símbolo de `=` para criar os objetos. Motivo? para usar o símbolo `<-` é necessário digitar três teclas (shift, <, -) e para usar o símbolo `=` basta digitar uma única tecla. Para quem tem dislexia, a segunda opção é melhor.
+
+Cada tipo de objeto (variável, tabela, imagem, lista, etc.) pertence a uma determinada classe. O objeto `teste` é uma variável que contém uma lista de valores numéricos. A função `class()` mostra a característica do objeto:
+```{r}
+class(teste)
+```
+
+Você deve ter reparado que quando pedimos para que o *R* mostrasse o conteúdo da variável `teste`, ele colocou um indexador na frente de cada linha: [1] 1 3 5 7 e foi até o valor da posição 25. Depois ele quebrou a linha e colocou o indexador [26] na segunda linha. A posição de cada valor no objeto `teste` é identificada com os colchetes. Por exemplo, se desejarmos saber qual é o valor da 15a posição, basta digitar teste[15] no **console**:
+```{r}
+teste[15]
+```
+
+É possível também visualizar sequências de valores, ou em intervalos ou alterar a ordem de exibição dos valores, bastando informar a ordem desejada dos elementos da lista. Para isso nós vamos usar a função `c()`, que combina os valores em uma lista ou vetor. Veja os exemplos abaixo:
+```{r}
+teste[22:27]
+teste[c(1,10,15,16)]
+teste[c(9, 20, 4, 11, 22)]
+```
+A primeira linha mostra os valores dentro do intervalo das posições 22 a 27. A segunda linha mostra os valores das posições 1, 10, 15 e 16. A terceira linha mostra os valores das posições 9, 20, 4, 11 e 22.
+
+É possível também mostrar números aleatórios extraídos de *teste*. A função `sample()` gera amostras aleatórias a partir de um objeto. No exemplo abaixo, solicitei que o *R* sorteie 8 elementos da lista *teste*:
+```{r}
+set.seed(123)      # fixa a semente: os sorteios ficam reprodutíveis
+sample(teste, 8)
+```
+Dentro dos parênteses foram informados dois parâmetros: a fonte dos dados e o tamanho da amostra. Existem outros parâmetros que podem ser informados nesta função, como por exemplo, se vai ser permitida a substituição ou não de valores (`replace = TRUE`). O ppadrão desse parâmetro na função é `replace = FALSE` e é o que o *R* vai assumir, sem precisar informar o parâmetro. Uma boa prática é sempre buscar a ajuda de uma função para ter certeza que os parâmetros desejados foram corretamente informados. Lembrando sobre como buscar a ajuda:
+```r
+? sample
+```
+
+![](../images/img_sample.png){width=70%}
+
+>A esta altura você já deve ter percebido que as funções no *R* têm o nome e logo em seguida os parênteses. 
+
+Continuando com a exploração de algumas funções básicas e operadores no *R*, vamos criar outras variáveis para ficarmos mais familiarizados com a sintaxe do programa. Veja os exemplos abaixo, mas repare também que foram incluídos comentários nas linhas dos comandos. O símbolo `#` indica que o *R* deve ignorar qualquer texto que esteja localizado à sua direita. Assim, é sempre bom usar esse recurso para colocar comentários nos *scripts*.
+
+```{r}
+x = 1      # cria a variável x contendo o valor = 1
+x + 1      # mostra o resultado de x mais 1 (não altera o valor de x)
+x          # mostra o conteúdo de x
+x = x + 1  # atualiza a variável x adicionando o valor de 1 a ela mesma
+    
+y = x * 5  # cria a variável y contendo 5 vezes o valor de x
+y          # mostra o conteúdo de y
+
+y > x      # testa se o valor (ou valores) de y são maiores que em x
+```
+
+Como pode ser visto acima, as variáveis podem ser criadas, modificadas com o uso de operadores e testadas entre elas ou com valores específicos, como nos exemplos abaixo.
+
+```{r}
+v1 = c(1,2,3)   # cria a variável v1 com 3 valores
+v2 = c(4,5,6)   # cria a variável v2 também com 3 valores
+v1 + v2         # soma os elementos das duas variáveis
+
+v3 = c(v2,v1)   # cria a variável v3 com a combinação (função `c()`) de v1 e v2
+v3              # mostra o conteúdo de v3
+v3 > 2          # testa individualmente se os elementos de v3 são maiores que 2
+```
+
+Veja no primeiro resultado mostrado (5, 7, 9) que o *R* somou as variáveis v1 e v2, mas a soma foi feita número a número. O primeiro elemento da variável v1 (1) foi somado com o primeiro elemento de v2 (4) e assim por diante. Da mesma forma, quando pedimos para testar se v3 é maior do que 2, o teste é feito para cada elemento separadamente. O resultado mostra que os três primeiros elementos são maiores que 2, mas os dois seguintes não.
+
+Um outro aspecto interessante do *R*, é que a leitura de um comando, que pode ser composto por mais de uma função, é feita normalmente da direita para a esquerda. Vejamos os exemplos abaixo:
+
+```{r}
+v1 <- trunc(mean(c(4,5,6,7,10))) # sintaxe da direita para a esquerda
+v1
+```
+
+No exemplo acima, usamos a função `c()` para concatenar os números 4 a 10. O resultado dessa função foi inserido como parâmetro na função `mean()`, que calculou a média dos valores da função anterior. O resultado da média foi inserido como parâmetro na função `trunc()`, que elimina a parte decimal de um número e mantém somente a parte inteira. O resultado dessa função é finalmente armazenado na variável v1. Nesse caso, usamos o símbolo `<-` para armazenar o resultado na variável v1.
+
+Para encerrar essa parte, e depois de termos criado diversas variáveis (ou objetos), vamos usar as funções `ls()` e `rm()` para mostrar e remover as variáveis. Os próprios nomes das variáveis já sugerem seus significados: ls para listar e rm para remover.
+
+As variáveis criadas são temporárias. Caso você saia do *R* e não salve as variáveis, elas serão apagadas.
+
+```{r}
+ls() # lista os objetos existentes na memória do R
+```
+Para remover (=apagar da memória) as variáveis, usaremos a função `rm()`
+
+```{r}
+rm(v1, v2)
+ls()
+```
+
+Como especificamos que somente as variáveis v1 e v2 seriam eliminadas, o *R* manteve as demais. 
+
+Para eliminar todas, podemos especificar isso da seguinte forma:
+
+```{r}
+rm(list = ls()) 
+ls()
+```
+Todas as variáveis listadas na memória (parâmetro `list`) foram removidas. 
+
+Na próxima aula veremos os diferentes tipos de objetos no *R*.
+
+
+*Fim desta aula*
