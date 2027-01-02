@@ -422,9 +422,9 @@ $nome
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>valores <span class="ot">=</span> <span class="fu">round</span>(valores, <span class="dv">3</span>)</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>valores</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1] 22.149 25.046 25.766 28.625 12.533  6.077 14.464 18.168 24.188 22.102
-[11]  4.406 14.256 15.936 23.008 28.594 29.848 25.709  9.454 26.786 19.241
-[21] 10.190 18.550 15.876 12.859  9.330</code></pre>
+<pre><code> [1] 19.063 16.294  2.908 19.294  8.444  2.065 12.466  8.709 17.547 21.098
+[11] 24.208 21.751  6.401 13.747  6.229 18.418 21.258 15.385 29.181 26.743
+[21] 16.127 11.215 21.300 20.130 15.864</code></pre>
 </div>
 </div>
 <p>No exemplo acima, usei a função <code>runif()</code> para gerar 25 números reais aleatórios entre 1 e 30. Na sequência, usei a função <code>round()</code> para arredondar os valores até a terceira casa decimal. O próximo passo será transformar a lista de valores em uma matriz de 5 x 5 elementos:</p>
@@ -433,11 +433,11 @@ $nome
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>matriz</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       [,1]   [,2]   [,3]   [,4]   [,5]
-[1,] 22.149 25.046 25.766 28.625 12.533
-[2,]  6.077 14.464 18.168 24.188 22.102
-[3,]  4.406 14.256 15.936 23.008 28.594
-[4,] 29.848 25.709  9.454 26.786 19.241
-[5,] 10.190 18.550 15.876 12.859  9.330</code></pre>
+[1,] 19.063 16.294  2.908 19.294  8.444
+[2,]  2.065 12.466  8.709 17.547 21.098
+[3,] 24.208 21.751  6.401 13.747  6.229
+[4,] 18.418 21.258 15.385 29.181 26.743
+[5,] 16.127 11.215 21.300 20.130 15.864</code></pre>
 </div>
 </div>
 <p>Nossa matriz foi preenchida a partir dos valores do objeto <em>valores</em>, sendo que a matriz deveria ter cinco colunas (<code>ncol = 5</code>) e o <em>R</em> foi instruído a preencher a matriz seguindo as linhas (<code>byrow = T</code>). Assim, os primeiros cinco elementos de <code>valores</code> foram usados para preencher a primeira linha; os elementos da 6a até a 10a posição foram usados para preencher a segunda linha e assim sucessivamente. Notem que o parâmetro <strong>TRUE</strong> foi abreviado para simplesmente <strong>T</strong>. O <em>R</em> compreende essa e outras abreviações.</p>
@@ -445,72 +445,72 @@ $nome
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>matriz[<span class="dv">1</span>,<span class="dv">2</span>]                 <span class="co"># mostra o primeiro elemento da segunda coluna</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 25.046</code></pre>
+<pre><code>[1] 16.294</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>matriz[,<span class="dv">1</span>]                  <span class="co"># mostra todas as linhas da primeira coluna</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 22.149  6.077  4.406 29.848 10.190</code></pre>
+<pre><code>[1] 19.063  2.065 24.208 18.418 16.127</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>matriz[<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">4</span>,<span class="dv">2</span>),]           <span class="co"># mostra as linhas 1, 4 e 2 das colunas, nesta ordem</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       [,1]   [,2]   [,3]   [,4]   [,5]
-[1,] 22.149 25.046 25.766 28.625 12.533
-[2,] 29.848 25.709  9.454 26.786 19.241
-[3,]  6.077 14.464 18.168 24.188 22.102</code></pre>
+[1,] 19.063 16.294  2.908 19.294  8.444
+[2,] 18.418 21.258 15.385 29.181 26.743
+[3,]  2.065 12.466  8.709 17.547 21.098</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>matriz1 <span class="ot">=</span> matriz <span class="sc">^</span><span class="dv">2</span>         <span class="co"># eleva os números da matriz ao quadrado</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>matriz1 <span class="ot">=</span> <span class="fu">round</span>(matriz1, <span class="dv">1</span>) <span class="co"># arredonda os valores para 1 casa decimal</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>matriz1                     <span class="co"># mostra a nova matriz</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      [,1]  [,2]  [,3]  [,4]  [,5]
-[1,] 490.6 627.3 663.9 819.4 157.1
-[2,]  36.9 209.2 330.1 585.1 488.5
-[3,]  19.4 203.2 254.0 529.4 817.6
-[4,] 890.9 661.0  89.4 717.5 370.2
-[5,] 103.8 344.1 252.0 165.4  87.0</code></pre>
+[1,] 363.4 265.5   8.5 372.3  71.3
+[2,]   4.3 155.4  75.8 307.9 445.1
+[3,] 586.0 473.1  41.0 189.0  38.8
+[4,] 339.2 451.9 236.7 851.5 715.2
+[5,] 260.1 125.8 453.7 405.2 251.7</code></pre>
 </div>
 </div>
 <p>Existem outras funções específicas para as matrizes, conforme demonstrado abaixo:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rowSums</span>(matriz)   <span class="co"># soma as linhas de uma matriz, separadamente</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 114.119  84.999  86.200 111.038  66.805</code></pre>
+<pre><code>[1]  66.003  61.885  72.336 110.985  84.636</code></pre>
 </div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(matriz)   <span class="co"># o mesmo para as colunas</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]  72.670  98.025  85.200 115.466  91.800</code></pre>
+<pre><code>[1] 79.881 82.984 54.703 99.899 78.378</code></pre>
 </div>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colMeans</span>(matriz)  <span class="co"># calcula a média dos valores de cada coluna </span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 14.5340 19.6050 17.0400 23.0932 18.3600</code></pre>
+<pre><code>[1] 15.9762 16.5968 10.9406 19.9798 15.6756</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">diag</span>(matriz)      <span class="co"># mostra os valores da diagonal da matriz</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 22.149 14.464 15.936 26.786  9.330</code></pre>
+<pre><code>[1] 19.063 12.466  6.401 29.181 15.864</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">diag</span>(matriz) <span class="ot">=</span> <span class="cn">NA</span> <span class="co"># altera os valores da diagonal para 'NA'</span></span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>matriz</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       [,1]   [,2]   [,3]   [,4]   [,5]
-[1,]     NA 25.046 25.766 28.625 12.533
-[2,]  6.077     NA 18.168 24.188 22.102
-[3,]  4.406 14.256     NA 23.008 28.594
-[4,] 29.848 25.709  9.454     NA 19.241
-[5,] 10.190 18.550 15.876 12.859     NA</code></pre>
+[1,]     NA 16.294  2.908 19.294  8.444
+[2,]  2.065     NA  8.709 17.547 21.098
+[3,] 24.208 21.751     NA 13.747  6.229
+[4,] 18.418 21.258 15.385     NA 26.743
+[5,] 16.127 11.215 21.300 20.130     NA</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>matriz2 <span class="ot">=</span> <span class="fu">t</span>(matriz) <span class="co"># transpõe os valores da matriz</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>matriz2</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       [,1]   [,2]   [,3]   [,4]   [,5]
-[1,]     NA  6.077  4.406 29.848 10.190
-[2,] 25.046     NA 14.256 25.709 18.550
-[3,] 25.766 18.168     NA  9.454 15.876
-[4,] 28.625 24.188 23.008     NA 12.859
-[5,] 12.533 22.102 28.594 19.241     NA</code></pre>
+[1,]     NA  2.065 24.208 18.418 16.127
+[2,] 16.294     NA 21.751 21.258 11.215
+[3,]  2.908  8.709     NA 15.385 21.300
+[4,] 19.294 17.547 13.747     NA 20.130
+[5,]  8.444 21.098  6.229 26.743     NA</code></pre>
 </div>
 </div>
 <p>O termo <strong>NA</strong> significa que não há um valor para, neste caso, colocar em uma célula da matriz. Em algumas funções é preciso suprimir esses dados para um correto funcionamento. Veja abaixo:</p>
@@ -524,7 +524,7 @@ $nome
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colMeans</span>(matriz, <span class="at">na.rm =</span> T)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 12.63025 20.89025 17.31600 22.17000 20.61750</code></pre>
+<pre><code>[1] 15.2045 17.6295 12.0755 17.6795 15.6285</code></pre>
 </div>
 </div>
 </section>
