@@ -1,0 +1,265 @@
+---
+title: "Gráficos avançados"
+author: "Ricardo B. Machado - rbmac@unb.br"
+date: "2026-12-30"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Aula 6 - gráficos avançados
+
+### Objetivos da aula
+
+- Demonstrar as características basicas do pacote *tidyverse*
+- Demonstrar como podem ser criados gráficos com o pacote *ggplot2*
+
+### Gráficos no R
+
+Para essa última parte introdutória, vamos ativar o pacote *tidyverse*, que é um conjunto de diferentes pacotes que são carregados automaticamente quando ele é ativado. Assim, basta carregar o *tidyverse* que pacotes como o *dplyr* e *ggplots2* são também carregados. Os pacotes que vêm junto como *tidyverse* são:
+
+- *dplyr* - manipulação de dados
+- *ggplot2* - produção de gráficos
+- *tidyr* - reestruturação e organização de dados
+- *readr* - importação de arquivos de dados
+- *purrr* - programação funcional e iterações
+- *tibble* - estrutura moderna de *data.frames*
+- *stringr* - manipulação de textos
+- *forcats* - manipulação de fatores
+- *lubridate* - manipulação de datas e horas
+
+Para a produção de gráficos básicos com o *ggplot2*, vamos usar a base de dados **iris**. Inicialmente, a base **iris** será aberta e convertida como um objeto 'tibble´. Esse novo formato mantém essencialmente a estrutura de um data.frame, mas é mais compatível com as funções dos pacotes do *tidyverse*.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+library(datasets)
+iris = as_tibble(iris)
+iris
+```
+
+### Histogramas
+
+Inicialmente, vamos plotar um histograma com os valores do tamanho das pétalas para todas as espécies.
+
+```{r}
+iris %>%
+  ggplot(aes(x = Petal.Width)) +
+  geom_histogram(bins = 10)
+```
+
+No exemplo acima, foram usados dois concatenadores de funções: o `%>%` e o sinal de `+`. O primeiro é proveniente do pacote *dplyr* e tem o objetivo de informar ao R que o resultado da função anterior deverá ser usado como parâmetro da próxima função. O segundo concatenador (`+`) é do pacote ggplot2 e tem a função de informar que a próxima função (`geom_histogram()`) deverá ser executada após a primeira função. É a maneira de ir adicionando elementos ao gráfico.
+
+No exemplo abaixo, vamos acrescentar um parâmetro para colocar cada espécie com uma cor diferente, já que **iris** tem dados de três espécies, e mudar os parâmetros da legenda e títulos do gráfico e dos eixos.
+
+```{r}
+iris %>%
+  ggplot(aes(x = Petal.Width, fill = Species)) +
+  geom_histogram(bins = 10) +
+  labs(
+    title = "Distribuição de frequência do tamanho das pétalas",
+    subtitle = "Base de dados iris",
+    x = "Largura da pétala",
+    y = "Frequência",
+    fill = "Espécie"
+  )
+```
+
+Se desejarmos criar um histograma com os dados da espécie "virginica", basta filtrar os registos antes de enviá-los para o `ggplot()`:
+
+```{r}
+iris %>%
+  filter(Species == "virginica") %>%
+  ggplot(aes(x = Petal.Width, fill = Species)) +
+  geom_histogram(bins = 10) +
+  labs(
+    title = "Distribuição de frequência do tamanho das pétalas",
+    subtitle = "Base de dados iris",
+    x = "Largura da pétala",
+    y = "Frequência",
+    fill = "Espécie"
+  )
+
+```
+
+A vantagem da concatenação de funções (com o `%>%`) é a economia de memória e flexibilidade para tratar os dados antes de enviá-los para a produção do gráfico. Normalmente seria criado um novo objeto e esse objeto seria informado na função de plotagem:
+
+`virginica = filter(iris, Species == "virginica")`
+
+`ggplot(data = virginica, aes(x = Petal.Width)) +geom_histogram(bins = 5)`
+
+### Gráfico de dispersão
+
+Um outro tipo de gráfico bastante comum é o de dispersão. No exemplo abaixo, vamos plotar a relação entre o tamanho da pétala contra o tamanho da sépala para todas as espécies.
+
+```{r}
+iris %>%
+  ggplot(aes(x = Petal.Width, y = Sepal.Width, color = Species)) +
+  geom_point() +
+  labs(
+    title = "Relação entre a largura das pétalas e sépalas",
+    subtitle = "Base de dados iris",
+    x = "Largura da pétala",
+    y = "Largura da sétala",
+    color = "Espécies"
+  )
+```
+
+Diferentemente do exemplo anterior, onde foi usado o parâmetro `fill`, que tem a função de preenchimento, aqui foi usado o parâmetro `color`. Como são pontos simples, a função `color` vai atribuir uma cor para cada conjunto de pontos. Contudo, se desejarmos plotar um tipo de ponto que possa ter uma cor no preenchimento e outra na borda, precisamos definir os parâmetros para isso dentro da função `geom_points()`:
+
+```{r}
+iris %>%
+  ggplot(aes(x = Petal.Width, y = Sepal.Width, fill = Species)) +
+  geom_point(shape = 21, color = "grey60", size = 2) +
+  labs(
+    title = "Relação entre a largura das pétalas e sépalas",
+    subtitle = "Base de dados iris",
+    x = "Largura da pétala",
+    y = "Largura da sétala",
+    fill = "Espécies"
+  )
+```
+
+O símbolo 21 foi usado para indicar pontos circulares com uma cor para o preenchimento (o parâmetro `fill`) e outra para a borda (o parâmetro `color`).
+
+Ainda no exemplo das pétalas e sépalas, podemos notar que a espécie "versicolor" aparenta ter uma relação positiva entre a largura da pétala e da sépalar. Vamos criar um gráfico de pontos para essa espécie, mas acrescentar um reta de regresão para ilustrar essa tendência.
+
+```{r}
+#| message: false
+
+iris %>%
+  filter(Species == "versicolor") %>%
+  ggplot(aes(x = Petal.Width, y = Sepal.Width)) +
+  geom_point() +
+  geom_smooth(method = "lm") + 
+  labs(
+    title = "Relação entre a largura das pétalas e sépalas",
+    subtitle = expression("Base de dados iris - espécie " *italic("versicolor")),
+    x = "Largura da pétala",
+    y = "Largura da sétala"
+  )
+```
+
+No exemplo acima, foi usado o método de regressão linear (`method = "lm"`) dentro da função *geom_smooth()*. Existem outros método para representar a relação como "glm", "gam" ou "loess", sendo que eles variam em função do tipo de ajuste desejado na relação entre os dados.
+
+O gráfico acima mostra a relação para somente uma espécie. Podemos gerar o mesmo tipo de gráfico para as três espécies de uma vez. Veja como:
+
+```{r}
+#| message: false
+
+iris %>%
+  ggplot(aes(x = Petal.Width, y = Sepal.Width, color = Species)) +
+  geom_point() +
+  geom_smooth(method = "lm") + 
+  labs(
+    title = "Relação entre a largura das pétalas e sépalas",
+    subtitle = expression("Base de dados iris - espécie " *italic("virginica")),
+    x = "Largura da pétala",
+    y = "Largura da sétala",
+    color = "Espécies"
+  )
+```
+
+### Boxplot
+
+Outro tipo de gráfico bastante comum e que ajuda a visualizar a distribuição dos dados é o *boxplot*. Vamos criar um gráfico comparando a largura da sépala entre as três espécies.
+
+```{r}
+iris %>%
+  ggplot(aes(x = Species, y = Sepal.Width, fill = Species)) +
+  geom_point() +
+  geom_boxplot() + 
+  labs(
+    title = "Variação da largura das sépalas",
+    subtitle = expression("Base de dados iris"),
+    x = "Espécies",
+    y = "Largura da sétala",
+    fill = "Espécies"
+  )
+```
+
+O *boxplot* criado mostra que as espécies possuem diferentes tamanhos de sépalas, sendo que a *versicolor* tem a menor mediana (a linha preta no meio das caixas). Vamos supor que desejemos testar se essas diferenças são significativas ou não. Uma simples análise de variância, que testa a diferença entre as médidas dos grupos, pode mostrar isso.
+
+```{r}
+modelo = aov(Sepal.Width ~ Species, data = iris)
+summary(modelo)
+```
+
+Sabemos que existe uma diferença estatística entre as larguras das sépalas, mas podemos também investigar quais das espécies possuem larguras significativamente diferente das demais. Um teste *post hoc* como o teste de Tukey pode identificar as diferenças entre as espécies. O teste compara os pares de espécies e mostra o valor da significância (*p*). Se esse valor for menor do que 0,05 (um padrão geral para a área da biologia), então podemos dizer que as larguras são estatisticamente diferentes.
+
+```{r}
+TukeyHSD(modelo)
+```
+
+Como visto, a diferença da largura da sépala é significativa em todos os casos. Somente para incrementar o *boxplot*, vamos acrescentar um ponto com o valor médio da largura da sépala de cada espécie. Os valores médios das
+
+```{r}
+iris %>%
+  group_by(Species) %>%
+  summarise("Média sépala" = mean(Sepal.Width)) %>%
+  arrange(desc(`Média sépala`))
+```
+
+E agora colocando esses valores no gráfico com a função `stat_summary()`:
+
+```{r}
+iris %>%
+  ggplot(aes(x = Species, y = Sepal.Width, fill = Species)) +
+  geom_point() +
+  geom_boxplot() +
+  stat_summary(
+    fun = mean,
+    geom = "point",
+    shape = 22,
+    size = 3,
+    fill = "white",
+    color = "black"
+  ) +
+  labs(
+    title = "Variação da largura das sépalas",
+    subtitle = expression("Base de dados "*italic(iris)),
+    x = "Espécies",
+    y = "Largura da sépala",
+    fill = "Espécies"
+  )
+```
+
+Bom, as possibilidades de produção de gráficos são muito grandes, pois vários parâmetros podem ser personalizados. Para terminar essa parte, vou apresentar um exemplo de gráfico que combina dois tipos de visualização (boxplot e histograma de área) para ilustrar a potencialidade. O exemplo foi adaptado da pagina [Graphics in R with ggplot2](<https://statsandr.com/blog/graphics-in-r-with-ggplot2/>) e requer um pacote adicional (*ggdist*) para
+
+```{r}
+library(ggdist)
+
+iris %>%
+  ggplot(aes(x = Species, y = Sepal.Length, fill = Species)) +
+  stat_halfeye(
+    adjust = 0.8, 
+    width = 0.5, 
+    justification = -0.2,
+    .width = 0, point_colour = NA 
+  ) +
+  # boxplot:
+  geom_boxplot(
+    width = 0.10, 
+    outlier.color = NA,
+    alpha = 0.5 
+  ) +
+  # dotplot:
+  stat_dots(
+    dotsize = 0.5, 
+    side = "left",
+    justification = 1.1, 
+    binwidth = NA
+  ) +
+  coord_flip() + 
+  theme(legend.position = "none") +
+  labs(
+    title = "Variação do comprimento das sépalas",
+    subtitle = expression("Base de dados "*italic(iris)),
+    x = "Espécies",
+    y = "Comprimento da sépala"
+  )
+```
+
+*Fim desta aula*

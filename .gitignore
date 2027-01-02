@@ -19,3 +19,6 @@ scripts/pratica_1a/
 
 **/*.quarto_ipynb
 /_site/
+
+# tutorial de atualização (não publicar)
+COMO_ATUALIZAR.md

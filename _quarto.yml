@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - "**/*.qmd"
 
 website:
   title: "R básico"
@@ -22,6 +24,8 @@ website:
             text: "Aula 4 - Manipulação de data.frames"
           - href: aulas/aula05-graficos-scripts.qmd
             text: "Aula 5 - Gráficos e scripts"
+          - href: aulas/aula06-tidyverse.qmd
+            text: "Aula 6 - Gráficos avançados"
       - href: about.qmd
         text: Sobre
   sidebar:
@@ -36,6 +40,7 @@ website:
           - aulas/aula03-objetos.qmd
           - aulas/aula04-dplyr.qmd
           - aulas/aula05-graficos-scripts.qmd
+          - aulas/aula06-tidyverse.qmd
 
 format:
   html:
