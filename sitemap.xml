@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://rbmac62.github.io/r_basico/index.html</loc>
+    <lastmod>2026-12-31T21:46:00.926Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rbmac62.github.io/r_basico/aulas/aula05-graficos-scripts.html</loc>
+    <lastmod>2027-01-02T11:58:16.671Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rbmac62.github.io/r_basico/aulas/aula03-objetos.html</loc>
+    <lastmod>2026-12-31T21:46:00.792Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rbmac62.github.io/r_basico/aulas/aula01-introducao.html</loc>
+    <lastmod>2026-12-31T21:46:00.791Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rbmac62.github.io/r_basico/about.html</loc>
+    <lastmod>2026-12-31T21:46:00.789Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rbmac62.github.io/r_basico/aulas/aula02-sintaxe.html</loc>
+    <lastmod>2026-12-31T21:46:00.791Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rbmac62.github.io/r_basico/aulas/aula04-dplyr.html</loc>
+    <lastmod>2026-12-31T21:46:00.793Z</lastmod>
+  </url>
+  <url>
+    <loc>https://rbmac62.github.io/r_basico/aulas/aula06-tidyverse.html</loc>
+    <lastmod>2027-01-02T12:03:58.817Z</lastmod>
+  </url>
+</urlset>
